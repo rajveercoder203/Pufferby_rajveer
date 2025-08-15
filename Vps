@@ -1,0 +1,16 @@
+FROM ubuntu:latest
+
+# Set hostname to RAJVEER
+RUN echo "RAJVEER" > /etc/hostname && \
+    apt-get update && apt-get install -y neofetch sudo && \
+    apt-get clean
+
+# Set prompt to show root@RAJVEER
+RUN echo "export PS1='\\u@RAJVEER:\\w# '" >> /root/.bashrc
+
+# Optional: Run neofetch on login
+RUN echo "neofetch" >> /root/.bashrc
+
+CMD ["/bin/bash"]
+docker build -t rajveer-vps .
+docker run -it --hostname RAJVEER --name vpsbox rajveer-vps
